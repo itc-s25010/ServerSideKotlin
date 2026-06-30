@@ -25,6 +25,6 @@ CREATE TABLE rental
     user_id BIGINT NOT NULL,
     rental_datetime DATETIME NOT NULL,
     return_deadline DATETIME NOT NULL,
-    FOREIGN KEY (book_id) REFERENCES,
-    FOREIGN KEY (user_id) REFERENCES
+    FOREIGN KEY (book_id) REFERENCES book (id),
+    FOREIGN KEY (user_id) REFERENCES user (id)
 );
