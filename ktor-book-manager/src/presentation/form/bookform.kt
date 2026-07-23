@@ -14,7 +14,7 @@ data class BookInfo(
     val isRental: Boolean
 ) {
     constructor(model: BookWithRental) : this(
-        id = model.book.id.toULong(),
+        id = model.book.id,
         title = model.book.title,
         author = model.book.author,
         isRental = model.isRental
