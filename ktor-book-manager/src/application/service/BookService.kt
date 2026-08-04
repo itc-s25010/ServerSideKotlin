@@ -7,4 +7,9 @@ class BookService(private val repository: BookRepository) {
     fun getList(): List<BookWithRental> {
         return repository.findAllWithRental()
     }
+
+    fun getDetail(id: ULong): BookWithRental {
+        return repository.findWithRental(id)
+            ?: throw IllegalArgumentException("存在しない書籍ID: $id")
+    }
 }

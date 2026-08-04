@@ -5,6 +5,6 @@ import kotlinx.datetime.LocalDateTime
 data class Rental (
     val bookId: ULong,
     val userId: ULong,
-    val rentalDateTime: LocalDateTime,
+    val rentalDatetime: LocalDateTime,
     val returnDeadline: LocalDateTime,
 )

@@ -14,6 +14,38 @@ class BookRepositoryImpl : BookRepository {
         }
     }
 
+    override fun findWithRental(id: ULong): BookWithRental? {
+        return transaction {
+            BookEntity.findById(id)?.let(::toBookWithRental)
+        }
+    }
+
+    override fun register(book: Book) {
+        return transaction {
+            BookEntity.new (id = book.id) {
+                title = book.title
+                author = book.author
+                releaseDate = book.releaseDate
+            }
+        }
+    }
+
+    override fun update(book: Book) {
+        transaction {
+            BookEntity.findById(book.id)?.apply {
+                this.title = book.title
+                this.author = book.author
+                this.releaseDate = book.releaseDate
+            }
+        }
+    }
+
+    override fun delete(book: Book) {
+        transaction {
+            BookEntity.findById(book.id)?.delete()
+        }
+    }
+
     private fun toBookWithRental(entity: BookEntity): BookWithRental {
         return BookWithRental(
             entity.run { Book(id.value, title, author, releaseDate) },
